@@ -245,6 +245,56 @@ Detailed architecture: [docs/ARCHITECTURE.md.]
 | **Deployment** | Docker |
 
 ---
+## Initial Benchmark Dataset
+
+**FairnessLens** will initially use the **UCI Adult Census Income Dataset**, which contains demographic and employment-related attributes commonly used for binary classification and algorithmic fairness experiments.
+
+### Initial Experimental Objectives
+* **Demographic Analysis:** Analyze demographic representation and feature distributions across subgroups.
+* **Classification Task:** Predict whether an individual's annual income exceeds `$50K`.
+* **Model Benchmarking:** Compare candidate classification algorithms on identical data splits.
+* **Fairness Auditing:** Evaluate algorithmic fairness across selected sensitive attributes (initially `sex` and `race`).
+* **Explainability:** Investigate global and local feature contributions using **SHAP**.
+* **Mitigation Evaluation:** Compare model behavior, predictive accuracy, and fairness metrics before and after bias mitigation.
+
+> *Note: Additional benchmark datasets may be introduced in later phases to evaluate how well the platform generalizes across different classification tasks and domains.*
+
+---
+
+## Repository Structure
+
+```text
+FairnessLens/
+│
+├── backend/
+│   ├── api/
+│   ├── core/
+│   └── services/
+│
+├── ml_engine/
+│
+├── fairness_engine/
+│
+├── explainability/
+│
+├── datasets/
+│   └── adult/
+│
+├── tests/
+│
+├── notebooks/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── FAIRNESS_METRICS.md
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+
+
 
 
 
