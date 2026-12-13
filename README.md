@@ -24,11 +24,9 @@ The central objective is not simply to identify the most accurate model, but to 
 - [Technology Stack](#technology-stack)
 - [Initial Benchmark Dataset](#initial-benchmark-dataset)
 - [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Development Roadmap](#development-roadmap)
 - [Reproducibility & Responsible AI](#reproducibility--responsible-ai)
 - [Project Vision](#project-vision)
-- [Contributing](#contributing)
+
 
 ---
 
@@ -292,11 +290,23 @@ FairnessLens/
 ├── .gitignore
 └── README.md
 ```
+## Reproducibility & Responsible AI
+FairnessLens aims to make experiments reproducible and their assumptions transparent.
 
+The implementation will work towards:
 
+-Consistent train/test splits across candidate models.
+-Explicit sensitive attributes and reference-group definitions.
+-Documented preprocessing and model configurations.
+-Reporting group-level rates alongside aggregate fairness metrics.
+-Separating predictive performance from fairness evaluation.
+-Reporting undefined metrics and small-group limitations rather than silently treating them as zero.
+-Recording mitigation methods and before/after results.
 
+Fairness metrics are context-dependent. No single metric or model explanation establishes universal fairness.
 
+## Project Vision
+FairnessLens aims to provide a systematic way to investigate how machine learning models learn from data, how their decisions differ across demographic groups, and how fairness interventions change model behaviour.
 
-
-
+By bringing together model comparison, multi-level bias auditing, SHAP explainability, and mitigation evaluation, the platform seeks to make model assessment more transparent, interpretable, and reproducible.
 
