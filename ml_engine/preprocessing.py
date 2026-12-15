@@ -16,6 +16,11 @@ else:
 def display():
     st.write(df)
 
+#func to get data info
+def dataset_info(df):
+    rows=df.shape[0]
+    columns=df.shape[1]
+
 #function to check missing values
 def missing_value(df):
     miss_val=df.isnull().sum()
