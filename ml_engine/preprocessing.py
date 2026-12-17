@@ -1,7 +1,6 @@
 import os
 import pandas as pd 
 import numpy as np
-import statistics
 
 #importing csv file
 def load_dataset(file_path): 
@@ -46,12 +45,13 @@ def dataset_info(df):
     print(info)
     print(column_info)
 
-    return info
+    return info,column_info
 
 #function to check missing values
 def missing_value(df):
     miss_val=df.isnull().sum()
-    return miss_val 
+    total_missing_pct=df.isna().to_numpy().mean()*100
+    return miss_val, total_missing_pct
 
 #func to check duplicate values
 def duplicate_values(df):
@@ -60,34 +60,52 @@ def duplicate_values(df):
 
 #func to identify outliers-IQR
 def find_outliers(series:pd.Series, multiplier: float=1.5)->pd.Series:
+    if not isinstance(series, pd.Series):
+        raise TypeError("Input must be a pandas Series")
+
     if not pd.api.types.is_numeric_dtype(series):
         raise TypeError("Column must be numerical")
 
-    clean=series.dropna()
+    if not np.isfinite(multiplier) or multiplier <= 0:
+        raise ValueError("Multiplier must be a positive finite number")
+
+    clean = series.replace([np.inf, -np.inf], np.nan).dropna()
 
     if clean.empty:
-        return pd.Series(False,index=series.index)
+        return pd.Series(False,index=series.index),None,None
 
     q1,q3=np.percentile(clean,[25,75])
     iqr=q3-q1
     lower=q1-multiplier*iqr
     upper=q3+multiplier*iqr
-    return(series<lower)|(series>upper)
+    outliers=(series<lower)|(series>upper)
+
+    # Treat missing and infinite values as non-outliers
+    outliers = outliers.fillna(False)
+    outliers = outliers & np.isfinite(series)
+
+    return outliers,lower,upper
 
 
 #func to get statistical summary 
 def mean_median_mode(df):
-    mean=df.mean()
-    median=df.median()
-    modes=df.mode().tolist()
+    numeric_df=df.select_dtypes(include=np.number)
+    mean=numeric_df.mean().to_dict()
+    median=numeric_df.median().to_dict()
+    modes=df.mode().to_dict(orient="list")
     return mean,median,modes
 
 def summary(df):
+    numeric_df=df.select_dtypes(include=np.number)
+
+    if numeric_df.empty:
+        return{}
+
     summary_info={
-        "min":min(df),
-        "max":max(df),
-        "std_dev":statistics.stdev(df) if len(df)>1 else None,
-        "variance":statistics.variance(df) if len(df)>1 else None
+        "min":numeric_df.min().to_dict(),
+        "max":numeric_df.max().to_dict(),
+        "std_dev":numeric_df.std().to_dict(),
+        "variance":numeric_df.var().to_dict()
         }
     
 
@@ -99,8 +117,8 @@ def summary(df):
 def unique_values(df):
     unique_info={}
 
-    for i in df.columns:
-        unique_info[i]=df[i].unique()
+    for column in df.columns:
+        unique_info[column]=df[column].dropna().unique().tolist()
 
     return unique_info
 
