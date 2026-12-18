@@ -59,7 +59,7 @@ def duplicate_values(df):
     return dup_val 
 
 #func to identify outliers-IQR
-def find_outliers(series:pd.Series, multiplier: float=1.5)->pd.Series:
+def find_outliers(series:pd.Series, multiplier: float=1.5)->tuple:
     if not isinstance(series, pd.Series):
         raise TypeError("Input must be a pandas Series")
 
@@ -85,6 +85,11 @@ def find_outliers(series:pd.Series, multiplier: float=1.5)->pd.Series:
     outliers = outliers & np.isfinite(series)
 
     return outliers,lower,upper
+
+    #inspection
+    print(outliers)
+    print(lower)
+    print(upper)
 
 
 #func to get statistical summary 
