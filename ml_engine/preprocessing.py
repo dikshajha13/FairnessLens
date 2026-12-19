@@ -127,5 +127,21 @@ def unique_values(df):
 
     return unique_info
 
+#func to idetify invalid entries
+def invalid_entries(df):
+
+    #not matching column datatype 
+    def find_valid_numeric_values():
+        for column_name in df.columns:
+            column=df[column_name]
+            if pd.api.types.is_numeric_dtype(column):
+                
+            if value == "int" or "float":
+                invalid_values=column[converted.isna() & column.notna()]
+
+        
+    
+
+
 
 
