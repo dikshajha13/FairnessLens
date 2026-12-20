@@ -4,7 +4,9 @@ from ml_engine import preprocessing
 
 #handle missing values
 def handle_missing_val(df,numerical="median",categorical="mode"):
-
+    df=df.copy()
+    
+    miss_val = preprocessing.missing_value(df)
     missing_columns=miss_val[miss_val>0].index
     
     for column in missing_columns:
@@ -126,4 +128,24 @@ def handle_outliers(df,column,outliers,method="cap",lower=None,upper=None):
     return df
 
 #handling invalid entries 
+import numpy as np
+
+def convert_invalid_to_nan(df, invalid_data, invalid_data2):
+
+    cleaned_df = df.copy()
+
+    # Convert datatype-invalid values to NaN
+    for column_name, values in invalid_data.items():
+        cleaned_df.loc[values.index, column_name] = np.nan
+
+    # Convert domain-invalid values to NaN
+    for column_name, values in invalid_data2.items():
+        cleaned_df.loc[list(values.keys()), column_name] = np.nan
+
+    handle_cleaned_df=handle_missing_val(cleaned_df)
+
+    return cleaned_df
+
+    
+
 
