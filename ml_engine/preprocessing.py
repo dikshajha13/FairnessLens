@@ -127,19 +127,66 @@ def unique_values(df):
 
     return unique_info
 
+
+validation_rules={
+    "age":{"min":0,"max":120},
+    "salary":{"min":0},
+    "work_hours":{"min":0,"max":168}
+}
+
 #func to idetify invalid entries
 def invalid_entries(df):
+    invalid_values={}
 
     #not matching column datatype 
-    def find_valid_numeric_values():
-        for column_name in df.columns:
-            column=df[column_name]
-            if pd.api.types.is_numeric_dtype(column):
-                
-            if value == "int" or "float":
-                invalid_values=column[converted.isna() & column.notna()]
+    def find_invalid_numeric_values(column):
+             converted=pd.to_numeric(column,errors="coerce")
+             converted_as_invalid=converted.isna()
+             already_missing=column.notna()
+             invalid=converted_as_invalid & already_missing
 
-        
+             invalid_data=column[invalid]
+
+             return invalid_data
+
+    for column_name in df.columns:
+        column=df[column_name]
+        invalid_data=find_invalid_numeric_values(column)
+
+        if not invalid_data.empty:
+            invalid_values[column_name]=invalid_data
+    return invalid_values
+
+    # Invalid entries based on domain rules
+def not_accepted_values(df, validation_rules):
+
+    invalid_data2 = {}
+
+    for column_name in df.columns:
+        column = df[column_name]
+
+        if column_name in validation_rules:
+            rules = validation_rules[column_name]
+
+            for index, row_value in column.items():
+
+                if pd.isna(row_value):
+                    continue
+                numeric_value = pd.to_numeric(row_value, errors="coerce")
+
+                min_value = rules.get("min")
+                max_value = rules.get("max")
+
+                if pd.isna(numeric_value):
+                    continue
+
+                if ((min_value is not None and numeric_value < min_value) or
+                    (max_value is not None and numeric_value > max_value)):
+
+                    invalid_data2.setdefault(column_name, {})
+                    invalid_data2[column_name][index] = row_value
+
+    return invalid_data2
     
 
 
