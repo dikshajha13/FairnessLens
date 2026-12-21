@@ -6,7 +6,7 @@ from ml_engine import preprocessing
 def handle_missing_val(df,numerical="median",categorical="mode"):
     df=df.copy()
     
-    miss_val = preprocessing.missing_value(df)
+    miss_val,total_missing_pct=preprocessing.missing_value(df)
     missing_columns=miss_val[miss_val>0].index
     
     for column in missing_columns:
@@ -19,6 +19,7 @@ def handle_missing_val(df,numerical="median",categorical="mode"):
 
             if not mode_val.empty:
                 df[column]=df[column].fillna(mode_val.iloc[0])
+    return df
 
 #removing duplicates
 def remove_duplicates(df):
@@ -128,7 +129,7 @@ def handle_outliers(df,column,outliers,method="cap",lower=None,upper=None):
     return df
 
 #handling invalid entries 
-import numpy as np
+
 
 def convert_invalid_to_nan(df, invalid_data, invalid_data2):
 
@@ -144,7 +145,7 @@ def convert_invalid_to_nan(df, invalid_data, invalid_data2):
 
     handle_cleaned_df=handle_missing_val(cleaned_df)
 
-    return cleaned_df
+    return handle_cleaned_df
 
     
 
