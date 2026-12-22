@@ -134,28 +134,43 @@ validation_rules={
     "work_hours":{"min":0,"max":168}
 }
 
+expected_types = {
+    "age": "numeric",
+    "salary": "numeric",
+    "gender": "categorical"
+}
+
 #func to idetify invalid entries
 def invalid_entries(df):
     invalid_values={}
 
-    #not matching column datatype 
-    def find_invalid_numeric_values(column):
-             converted=pd.to_numeric(column,errors="coerce")
-             converted_as_invalid=converted.isna()
-             already_missing=column.notna()
-             invalid=converted_as_invalid & already_missing
+    for column_name,expected_type in expected_types.items():
+        if column_name not in df.columns:
+            continue
 
-             invalid_data=column[invalid]
+        if expected_type=="numeric":
+            column=df[column_name]
 
-             return invalid_data
+            def find_invalid_numeric_values(column):
+                converted=pd.to_numeric(column,errors="coerce")
+                converted_as_invalid=converted.isna()
+                already_missing=column.notna()
+                invalid=converted_as_invalid & already_missing
 
-    for column_name in df.columns:
-        column=df[column_name]
-        invalid_data=find_invalid_numeric_values(column)
+                invalid_data=column[invalid]
 
-        if not invalid_data.empty:
-            invalid_values[column_name]=invalid_data
+                return invalid_data
+
+            invalid_data=find_invalid_numeric_values(column)
+
+            if not invalid_data.empty:
+                invalid_values[column_name]=invalid_data
+                
+        elif expected_type=="categorical":
+            continue
+
     return invalid_values
+
 
     # Invalid entries based on domain rules
 def not_accepted_values(df, validation_rules):
