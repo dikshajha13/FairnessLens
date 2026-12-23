@@ -129,8 +129,6 @@ def handle_outliers(df,column,outliers,method="cap",lower=None,upper=None):
     return df
 
 #handling invalid entries 
-
-
 def convert_invalid_to_nan(df, invalid_data, invalid_data2):
 
     cleaned_df = df.copy()
@@ -146,6 +144,7 @@ def convert_invalid_to_nan(df, invalid_data, invalid_data2):
     handle_cleaned_df=handle_missing_val(cleaned_df)
 
     return handle_cleaned_df
+
 
     
 
