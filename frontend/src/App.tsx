@@ -58,6 +58,7 @@ function App() {
           <input
             type="file"
             accept=".csv"
+            title="Upload a CSV dataset to begin your analysis"
             onChange={(e) => setFile(e.target.files?.[0] || null)}
           />
 
