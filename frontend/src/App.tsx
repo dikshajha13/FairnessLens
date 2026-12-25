@@ -8,6 +8,14 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const formatFileSize = (bytes: number) => {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024)
+    return `${(bytes / 1024).toFixed(2)} KB`;
+
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+};
+
   const handleUpload = async () => {
     if (!file) {
       setError("Please select a CSV file first.");
@@ -68,6 +76,32 @@ function App() {
 
           {error && <p className="error">{error}</p>}
         </section>
+
+        {file && (
+          <section className="results-section">
+            <h2>Selected Dataset</h2>
+
+            <div className="dataset-overview">
+              <h3>{file.name}</h3>
+
+              <p>Size: {formatFileSize(file.size)}</p>
+
+              <p>Format: CSV</p>
+
+              <p>Upload Status: Ready</p>
+
+              <button
+                onClick={() => {
+                  setFile(null);
+                  setResults(null);
+                  setError("");
+                }}
+              >
+                Remove Dataset
+              </button>
+            </div>
+          </section>
+        )}
 
         {analysis && (
           <>
