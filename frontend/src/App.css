@@ -187,3 +187,30 @@
   color: #888;
   margin-top: 8px;
 }
+.dataset-overview {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #dedee8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.dataset-overview h3 {
+  margin-bottom: 16px;
+  color: #25243a;
+}
+
+.dataset-overview p {
+  margin: 8px 0;
+  color: #55556b;
+}
+
+.dataset-overview button {
+  margin-top: 12px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #fce8e8;
+  color: #b42318;
+  cursor: pointer;
+}
