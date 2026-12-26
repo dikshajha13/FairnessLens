@@ -103,7 +103,10 @@ def analyze_and_clean_dataset(df):
         ),
         "outliers": outlier_results,
         "original_rows": len(original_df),
-        "cleaned_rows": len(cleaned_df)
+        "cleaned_rows": len(cleaned_df),
+        "retention_percentage": round(
+        (len(cleaned_df) / len(original_df)) * 100, 2
+        ) if len(original_df) > 0 else 0,
     }
 
     return analysis, cleaned_df
