@@ -1,13 +1,14 @@
-from ml_engine import data_cleaning
 from sklearn.model_selection import train_test_split
-from sklearn.linear_moel import LogisticRegression 
+from sklearn.linear_model import LogisticRegression 
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
 
 #separating X and Y in the dataset
 def prepare_data(dataset,target_column):
-    X=dataset.drop(columns=["target_column"])
-    Y=dataset["target_column"]
+    X=dataset.drop(columns=[target_column])
+    Y=dataset[target_column]
     return X,Y
 
 def split_data(X,Y):
@@ -15,6 +16,7 @@ def split_data(X,Y):
         X,Y,test_size=0.2,random_state=42,
         stratify=Y
     )
+    return X_train,X_test,y_train,y_test 
 
 def train_logistic_regression(X_train, y_train):
 
@@ -44,4 +46,15 @@ def train_random_forest(X_train, y_train):
     model.fit(X_train, y_train)
 
     return model
+
+def train_svm(X_train, y_train):
+    scaler = StandardScaler()
+    X_train_scaled = scaler.fit_transform(X_train)
+
+    model = SVC(kernel="rbf", C=1.0, gamma="scale", random_state=42)
+    
+    model.fit(X_train_scaled, y_train)
+    return model , scaler
+
+    
 
