@@ -1,32 +1,35 @@
 from ml_engine import preprocessing
 from ml_engine import data_cleaning
+from ml_engine import model_training
 
 
-#outlier function working
-def process_outliers(df, column):
-
-    outliers, lower, upper = preprocessing.find_outliers(df[column])
-
-    decision = data_cleaning.select_best_method(df, column, outliers)
-    method=decision["method"]
-
-    cleaned_df = data_cleaning.handle_outliers(
-        df,
-        column,
-        outliers,
-        method,
-        lower,
-        upper
+def run_ml_workflow(df):
+    # Separate X and Y
+    X, Y = model_training.prepare_data(
+        cleaned_df,
+        "income"
     )
 
-    report = {
-        "column": column,
-        "outlier_count": int(outliers.sum()),
-        "outlier_percentage": round(decision["outlier_ratio"] * 100, 2),
-        "selected_method": decision["method"],
-        "reason": decision["reason"]
-    }
+    # Step 3: Split dataset
+    X_train, X_test, y_train, y_test = (
+        model_training.split_data(X, Y)
+    )
 
-    print(report)
+    # Step 4: Train models
+    lr_model = model_training.train_logistic_regression(
+        X_train, y_train
+    )
 
-    return cleaned_df, report
+    dt_model = model_training.train_decision_tree(
+        X_train, y_train
+    )
+
+    rf_model = model_training.train_random_forest(
+        X_train, y_train
+    )
+
+    svm_model, scaler = model_training.train_svm(
+        X_train, y_train
+    )
+
+    return cleaned_df, lr_model, dt_model, rf_model, svm_model
