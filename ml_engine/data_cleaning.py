@@ -145,6 +145,63 @@ def convert_invalid_to_nan(df, invalid_data, invalid_data2):
 
     return handle_cleaned_df
 
+def process_outliers(df, column):
+
+    outliers, lower, upper = preprocessing.find_outliers(df[column])
+
+    decision = select_best_method(df, column, outliers)
+    method=decision["method"]
+
+    cleaned_df =handle_outliers(
+        df,
+        column,
+        outliers,
+        method,
+        lower,
+        upper
+    )
+
+    report = {
+        "column": column,
+        "outlier_count": int(outliers.sum()),
+        "outlier_percentage": round(decision["outlier_ratio"] * 100, 2),
+        "selected_method": decision["method"],
+        "reason": decision["reason"]
+    }
+
+    print(report)
+
+    return cleaned_df, report
+
+#fully cleaned dataset
+def clean_dataset(df, invalid_data=None, invalid_data2=None):
+
+    cleaned_df = df.copy()
+
+    if invalid_data is not None and invalid_data2 is not None:
+
+        cleaned_df = convert_invalid_to_nan(
+            cleaned_df,
+            invalid_data,
+            invalid_data2
+        )
+
+    cleaned_df = handle_missing_val(cleaned_df)
+    cleaned_df = remove_duplicates(cleaned_df)
+
+    numerical_columns = cleaned_df.select_dtypes(
+        include="number"
+    ).columns
+
+    for column in numerical_columns:
+
+        cleaned_df, report = process_outliers(
+            cleaned_df,
+            column
+        )
+
+    return cleaned_df
+
 
     
 
