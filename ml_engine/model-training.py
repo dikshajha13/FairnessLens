@@ -5,8 +5,16 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.preprocessing import StandardScaler
 
+
 #separating X and Y in the dataset
 def prepare_data(dataset,target_column):
+
+    if dataset.empty:
+        raise ValueError("Cannot prepare data from an empty dataset.")
+
+    if target_column not in dataset.columns:
+        raise ValueError(f"Target column '{target_column}' not found in dataset.")
+
     X=dataset.drop(columns=[target_column])
     Y=dataset[target_column]
     return X,Y
