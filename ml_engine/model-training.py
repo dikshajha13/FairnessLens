@@ -5,6 +5,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from sklearn.metrics import confusion_matrix
 
 #separating X and Y in the dataset
 def prepare_data(dataset,target_column):
@@ -71,12 +72,13 @@ def evaluate_model(Y_test, Y_pred):
     precision = precision_score(Y_test, Y_pred, average="weighted", zero_division=0)
     recall = recall_score(Y_test, Y_pred, average="weighted", zero_division=0)
     f1 = f1_score(Y_test, Y_pred, average="weighted", zero_division=0)
-
+    cm = confusion_matrix(Y_test, Y_pred)
     return {
         "accuracy": accuracy,
         "precision": precision,
         "recall": recall,
-        "f1_score": f1
+        "f1_score": f1,
+        "confusion_matrix": cm.tolist()
     }
 
     
