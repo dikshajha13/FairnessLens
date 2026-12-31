@@ -67,6 +67,8 @@ def train_svm(X_train, y_train):
 
 # Evaluate classification model
 def evaluate_model(Y_test, Y_pred):
+    if len(Y_test) != len(Y_pred):
+        raise ValueError("Actual and predicted values must have the same length."). #handling invalid values 
 
     accuracy = accuracy_score(Y_test, Y_pred)
     precision = precision_score(Y_test, Y_pred, average="weighted", zero_division=0)
